@@ -157,7 +157,17 @@ footer{background:var(--ink);color:#9aa59d;padding:50px 0 90px;margin-top:auto}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 footer a{transition:color var(--t)}
 footer a:hover{color:var(--sig)}
-.float{position:fixed;right:22px;bottom:22px;z-index:60;background:var(--ink);color:#fff;padding:14px 22px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid #c9a56a;box-shadow:0 12px 30px rgba(20,32,28,.28);transition:background var(--t),transform var(--t)}
+.ctarow{padding:0 0 clamp(28px,4vw,44px)}
+.ctarow .wrap{display:flex;justify-content:flex-end}
+.float{display:inline-flex;align-items:center;background:var(--ink);color:#fff;padding:14px 22px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid #c9a56a;box-shadow:0 12px 30px rgba(20,32,28,.18);transition:background var(--t),transform var(--t)}
+/* Only float once the viewport is wide enough that the content column cannot reach it. */
+@media(min-width:1600px){
+  .ctarow{padding:0}
+  .ctarow .wrap{display:block}
+  .float{position:fixed;right:22px;bottom:22px;z-index:60}
+  body.nofix .ctarow{padding:0 0 clamp(28px,4vw,44px)}
+  body.nofix .float{position:static}
+}
 .float:hover{background:var(--sig)}
 
 /* ---------- 7. Motion ---------- */
@@ -197,7 +207,6 @@ footer a:hover{color:var(--sig)}
   nav.main a{border-bottom:1px solid var(--line);font-size:1.4rem;font-family:var(--serif);text-transform:none;letter-spacing:-.01em;color:var(--ink);padding:20px 0}
   .burger{display:block}
   body.menu-open{overflow:hidden}
-  body.menu-open .float{display:none}
   .hero{padding:40px 0}
   .hero .wrap,.two,.sg{grid-template-columns:1fr;gap:40px}
   .hero h1{margin-bottom:24px}
@@ -218,7 +227,6 @@ footer a:hover{color:var(--sig)}
   .tags{gap:8px}
   .tags>span{padding:9px 13px;font-size:.86rem;gap:9px}
   .big{font-size:clamp(1.25rem,5.6vw,2rem);overflow-wrap:anywhere;padding:26px 0}
-  .float{display:none}
   footer{padding:44px 0 60px}
 }
 @media(max-width:420px){
